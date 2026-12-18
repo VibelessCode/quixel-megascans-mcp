@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "quixel_megascans": {
+      "type": "stdio",
+      "command": "./bin/quixel-megascans-mcp.exe",
+      "args": [],
+      "env": {},
+      "cwd": "./"
+    }
+  }
+}

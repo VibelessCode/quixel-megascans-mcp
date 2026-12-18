@@ -1,0 +1,20 @@
+{
+  "name": "megascans-local",
+  "interface": {
+    "displayName": "Megascans Studio"
+  },
+  "plugins": [
+    {
+      "name": "quixel-megascans",
+      "source": {
+        "source": "local",
+        "path": "./plugins/quixel-megascans"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design"
+    }
+  ]
+}

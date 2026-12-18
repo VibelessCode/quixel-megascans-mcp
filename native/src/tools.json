@@ -1,0 +1,820 @@
+[
+  {
+    "name": "megascans_status",
+    "description": "Verify the official Quixel Megascans seller on Fab and report access mode and local storage.",
+    "inputSchema": {
+      "properties": {},
+      "title": "megascans_statusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_search",
+    "description": "Search all Quixel listings by relevance, including paid results. Use gltf, fbx, texture-set or unreal-engine as formats. Sizes are byte ranges. Reuse next_cursor unchanged with the same filters.",
+    "inputSchema": {
+      "properties": {
+        "q": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Q",
+          "type": "string"
+        },
+        "asset_formats": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9-]{1,70}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Formats"
+        },
+        "listing_types": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9-]{1,70}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Listing Types"
+        },
+        "categories": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9-]{1,70}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Categories"
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9-]{1,70}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tags"
+        },
+        "licenses": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[a-z0-9-]{1,70}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Licenses"
+        },
+        "free_only": {
+          "default": false,
+          "title": "Free Only",
+          "type": "boolean"
+        },
+        "max_polygons_count": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Polygons Count"
+        },
+        "max_file_size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max File Size"
+        },
+        "min_unreal_engine_version": {
+          "anyOf": [
+            {
+              "pattern": "^UE_[0-9]+\\.[0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Unreal Engine Version"
+        },
+        "max_unreal_engine_version": {
+          "anyOf": [
+            {
+              "pattern": "^UE_[0-9]+\\.[0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Unreal Engine Version"
+        },
+        "min_average_rating": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Average Rating"
+        },
+        "sort_by": {
+          "anyOf": [
+            {
+              "enum": [
+                "-relevance",
+                "-publishedAt",
+                "-ratings.averageRating",
+                "title"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sort By"
+        },
+        "count": {
+          "default": 6,
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cursor"
+        },
+        "refresh": {
+          "default": false,
+          "title": "Refresh",
+          "type": "boolean"
+        }
+      },
+      "title": "megascans_searchArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_details",
+    "description": "Inspect one Quixel listing, its format specs, maps, license tiers, ratings and available prices. Null price means unknown.",
+    "inputSchema": {
+      "properties": {
+        "uid": {
+          "format": "uuid",
+          "title": "Uid",
+          "type": "string"
+        },
+        "refresh": {
+          "default": false,
+          "title": "Refresh",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uid"
+      ],
+      "title": "megascans_detailsArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_preview",
+    "description": "View a Fab gallery image by zero-based index without acquiring the scan.",
+    "inputSchema": {
+      "properties": {
+        "uid": {
+          "format": "uuid",
+          "title": "Uid",
+          "type": "string"
+        },
+        "index": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "width": {
+          "default": 800,
+          "maximum": 1920,
+          "minimum": 144,
+          "title": "Width",
+          "type": "integer"
+        },
+        "refresh": {
+          "default": false,
+          "title": "Refresh",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uid"
+      ],
+      "title": "megascans_previewArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_compare",
+    "description": "Fetch up to four Quixel previews concurrently in one call. Each image follows its title and listing ID.",
+    "inputSchema": {
+      "properties": {
+        "uids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Uids",
+          "type": "array"
+        },
+        "width": {
+          "default": 480,
+          "maximum": 800,
+          "minimum": 144,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "uids"
+      ],
+      "title": "megascans_compareArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_license",
+    "description": "Show license tiers and required agreement for a listing and absolute project directory. Present show_user_verbatim exactly and wait for an explicit human answer.",
+    "inputSchema": {
+      "properties": {
+        "uid": {
+          "format": "uuid",
+          "title": "Uid",
+          "type": "string"
+        },
+        "project": {
+          "title": "Project",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid",
+        "project"
+      ],
+      "title": "megascans_licenseArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_record_acceptance",
+    "description": "Only after the user has explicitly agreed to this review's displayed EULA, record their affirmative reply. Never infer, auto-fill or reuse consent across projects.",
+    "inputSchema": {
+      "properties": {
+        "review_id": {
+          "format": "uuid",
+          "title": "Review Id",
+          "type": "string"
+        },
+        "user_reply": {
+          "title": "User Reply",
+          "type": "string"
+        }
+      },
+      "required": [
+        "review_id",
+        "user_reply"
+      ],
+      "title": "megascans_record_acceptanceArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "megascans_files",
+    "description": "List file IDs by quality, automatically reusing the project agreement or signed-in status. If needs_user_acceptance, present the license choices and exact statement once. Use the confirmed free tier for mixed prices. Signed URLs stay private.",
+    "inputSchema": {
+      "properties": {
+        "uid": {
+          "format": "uuid",
+          "title": "Uid",
+          "type": "string"
+        },
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "asset_format": {
+          "pattern": "^[a-z0-9-]{1,70}$",
+          "title": "Asset Format",
+          "type": "string"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "engine_version": {
+          "anyOf": [
+            {
+              "pattern": "^UE_[0-9]+\\.[0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine Version"
+        },
+        "confirmed_license": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9-]{1,70}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmed License"
+        }
+      },
+      "required": [
+        "uid",
+        "project",
+        "asset_format"
+      ],
+      "title": "megascans_filesArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_job",
+    "description": "Collect one download outcome in this session. Poll while state is running.",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "format": "uuid",
+          "title": "Job Id",
+          "type": "string"
+        },
+        "wait_seconds": {
+          "default": 15,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Wait Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "title": "megascans_jobArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "megascans_download",
+    "description": "Fetch a specific file ID or a single named quality (low, mid, high, raw). Automatically check project acceptance. Stream SHA-256, enforce MiB budgets, optionally unpack ZIP. Use file IDs for immediate local reuse.",
+    "inputSchema": {
+      "properties": {
+        "uid": {
+          "format": "uuid",
+          "title": "Uid",
+          "type": "string"
+        },
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "asset_format": {
+          "pattern": "^[a-z0-9-]{1,70}$",
+          "title": "Asset Format",
+          "type": "string"
+        },
+        "file_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{20}$",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "low",
+                "mid",
+                "high",
+                "raw"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "File Id"
+        },
+        "max_mb": {
+          "default": 1024,
+          "exclusiveMinimum": 0,
+          "title": "Max Mb",
+          "type": "integer"
+        },
+        "extract": {
+          "default": true,
+          "title": "Extract",
+          "type": "boolean"
+        },
+        "max_unpacked_mb": {
+          "default": 4096,
+          "exclusiveMinimum": 0,
+          "title": "Max Unpacked Mb",
+          "type": "integer"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "engine_version": {
+          "anyOf": [
+            {
+              "pattern": "^UE_[0-9]+\\.[0-9]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine Version"
+        },
+        "confirmed_license": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9-]{1,70}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmed License"
+        }
+      },
+      "required": [
+        "uid",
+        "project",
+        "asset_format",
+        "file_id"
+      ],
+      "title": "megascans_downloadArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_local",
+    "description": "List previously downloaded Megascans in the local library for this absolute project folder.",
+    "inputSchema": {
+      "properties": {
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "query": {
+          "default": "",
+          "title": "Query",
+          "type": "string"
+        },
+        "limit": {
+          "default": 16,
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "refresh": {
+          "default": false,
+          "title": "Refresh",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "title": "megascans_localArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "megascans_editor_status",
+    "description": "Check the local Unreal MCP Fab toolset. Supply an absolute open .uproject path to verify the target.",
+    "inputSchema": {
+      "properties": {
+        "project_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project File"
+        },
+        "port": {
+          "default": 8000,
+          "maximum": 65535,
+          "minimum": 1024,
+          "title": "Port",
+          "type": "integer"
+        }
+      },
+      "title": "megascans_editor_statusArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_library",
+    "description": "Search the signed-in Unreal Fab library or catalog for Quixel. Returns editor-specific install options valid for 15 minutes.",
+    "inputSchema": {
+      "properties": {
+        "query": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Query",
+          "type": "string"
+        },
+        "source": {
+          "default": "owned",
+          "enum": [
+            "owned",
+            "catalog"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "count": {
+          "default": 10,
+          "maximum": 24,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "cursor": {
+          "default": "",
+          "maxLength": 4096,
+          "title": "Cursor",
+          "type": "string"
+        },
+        "port": {
+          "default": 8000,
+          "maximum": 65535,
+          "minimum": 1024,
+          "title": "Port",
+          "type": "integer"
+        }
+      },
+      "title": "megascans_libraryArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_install",
+    "description": "Only after user authorization for this asset and project. Pass the open .uproject path, listing and option from megascans_library. A handoff starts work, never proves completion. Use file_id only for a chosen variant.",
+    "inputSchema": {
+      "properties": {
+        "project_file": {
+          "title": "Project File",
+          "type": "string"
+        },
+        "listing_id": {
+          "format": "uuid",
+          "title": "Listing Id",
+          "type": "string"
+        },
+        "option_id": {
+          "format": "uuid",
+          "title": "Option Id",
+          "type": "string"
+        },
+        "authorized": {
+          "title": "Authorized",
+          "type": "boolean"
+        },
+        "file_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Id"
+        },
+        "port": {
+          "default": 8000,
+          "maximum": 65535,
+          "minimum": 1024,
+          "title": "Port",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_file",
+        "listing_id",
+        "option_id",
+        "authorized"
+      ],
+      "title": "megascans_installArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "megascans_sign_in",
+    "description": "Open Unreal's native Epic sign-in only when requested. Confirm completion with megascans_library.",
+    "inputSchema": {
+      "properties": {
+        "port": {
+          "default": 8000,
+          "maximum": 65535,
+          "minimum": 1024,
+          "title": "Port",
+          "type": "integer"
+        }
+      },
+      "title": "megascans_sign_inArguments",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  }
+]

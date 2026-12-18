@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "quixel-megascans",
+  "version": "2.1.0",
+  "description": "Search the Quixel Megascans seller on Fab, inspect licenses, preview scans and fetch selected files into a local project library.",
+  "author": {
+    "name": "Local Studio"
+  },
+  "keywords": [
+    "Quixel",
+    "Megascans",
+    "Fab",
+    "Epic Games",
+    "Unreal Engine",
+    "PBR",
+    "Blender",
+    "photogrammetry"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quixel Megascans for Agents",
+        "shortDescription": "Find, preview and download Quixel scans on Fab",
+        "longDescription": "Independent local tools for the official Quixel Megascans catalog. Compare materials and models, inspect formats and licenses, select a quality tier and unpack assets for your project. Connect to an open Unreal Editor for Fab library workflows.",
+        "developerName": "Local Studio · Independent integration",
+        "category": "Design",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.fab.com/sellers/Quixel%20Megascans",
+        "brandColor": "#151515",
+        "composerIcon": "./assets/quixel.png",
+        "logo": "./assets/quixel.png",
+        "defaultPrompt": [
+          "Compare three weathered sandstone scans for my scene.",
+          "Show me Megascans surfaces with roughness and normal maps.",
+          "Find sandstone assets in my Unreal Fab library."
+        ],
+        "screenshots": [
+          "./assets/sandstone.png"
+        ]
+      }
+    }
+  }
+}
+
