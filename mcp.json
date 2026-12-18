@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "quixel_megascans": {
+      "type": "stdio",
+      "command": "./plugins/quixel-megascans/bin/quixel-megascans-mcp.exe",
+      "args": [],
+      "cwd": "${CURSOR_PLUGIN_ROOT}"
+    }
+  }
+}

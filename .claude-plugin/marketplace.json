@@ -1,0 +1,16 @@
+{
+  "name": "vibelesscode-quixel-megascans",
+  "owner": {
+    "name": "VibelessCode"
+  },
+  "metadata": {
+    "description": "Search Quixel Megascans on Fab, preview scans, check licenses and download eligible files on Windows x64."
+  },
+  "plugins": [
+    {
+      "name": "quixel-megascans",
+      "source": "./",
+      "description": "Search Quixel Megascans on Fab, preview scans, check licenses and download eligible files on Windows x64."
+    }
+  ]
+}

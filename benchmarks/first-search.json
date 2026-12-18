@@ -1,0 +1,44 @@
+{
+  "median_ms": {
+    "old": 281.05,
+    "fresh": 314.25,
+    "reopen": 1.23
+  },
+  "first_tool_in_new_process": [
+    {
+      "q": "sandstone cliffs",
+      "old_ms": 276.47,
+      "fresh_ms": 274.95,
+      "reopen_ms": 1.12,
+      "same_results": true
+    },
+    {
+      "q": "granite rock",
+      "fresh_ms": 393.49,
+      "reopen_ms": 1.45,
+      "old_ms": 294.66,
+      "same_results": false
+    },
+    {
+      "q": "forest roots",
+      "old_ms": 273.19,
+      "fresh_ms": 353.03,
+      "reopen_ms": 1.37,
+      "same_results": true
+    },
+    {
+      "q": "cliff rock",
+      "fresh_ms": 314.25,
+      "reopen_ms": 1.16,
+      "old_ms": 553.34,
+      "same_results": true
+    },
+    {
+      "q": "red boulder",
+      "old_ms": 281.05,
+      "fresh_ms": 286.75,
+      "reopen_ms": 1.23,
+      "same_results": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "quixel-megascans",
+  "display_name": "Quixel Megascans for Agents",
+  "version": "2.1.0",
+  "description": "Search Quixel Megascans on Fab, preview scans, check licenses and download eligible files on Windows x64.",
+  "long_description": "Independent local tools for the official Quixel Megascans catalog. Compare materials and models, inspect formats and licenses, select a quality tier and unpack assets for your project. Connect to an open Unreal Editor for Fab library workflows. Public search works without signing in. Anonymous downloads require agreement review for each project.",
+  "author": {
+    "name": "VibelessCode"
+  },
+  "homepage": "https://github.com/VibelessCode/quixel-megascans-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VibelessCode/quixel-megascans-mcp.git"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/quixel-megascans-mcp.exe",
+    "mcp_config": {
+      "command": "${__dirname}/bin/quixel-megascans-mcp.exe",
+      "args": []
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ]
+  },
+  "keywords": [
+    "Quixel",
+    "Megascans",
+    "Fab",
+    "Epic Games",
+    "Unreal Engine",
+    "PBR",
+    "Blender",
+    "photogrammetry"
+  ]
+}

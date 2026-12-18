@@ -1,0 +1,27 @@
+{
+  "local": {
+    "first": 0.893,
+    "median_warm": 0.217,
+    "p95_warm": 0.248
+  },
+  "search": {
+    "first": 391.67,
+    "median_warm": 0.16,
+    "p95_warm": 0.233
+  },
+  "details": {
+    "first": 110.129,
+    "median_warm": 0.14,
+    "p95_warm": 0.249
+  },
+  "preview": {
+    "first": 72.329,
+    "median_warm": 0.461,
+    "p95_warm": 0.495
+  },
+  "download": {
+    "first": 2.831,
+    "median_warm": 0.902,
+    "p95_warm": 1.028
+  }
+}

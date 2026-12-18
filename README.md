@@ -1,12 +1,14 @@
 # Quixel Megascans for Agents
 
-**[Download v2.1.0 for Windows x64](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Plugin.zip)** · [Release notes and checksum](https://github.com/VibelessCode/quixel-megascans-mcp/releases/tag/v2.1.0)
+**Windows x64 · v2.1.0 · 15 MCP tools**
 
-An independent local plugin for the [Quixel Megascans seller on Fab](https://www.fab.com/sellers/Quixel%20Megascans). The Windows x64 package includes a standalone Rust MCP server with 15 tools and a Codex skill. It works without an open editor for catalog and local file operations. No separate language runtime is required.
+[Cursor ZIP](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Cursor.zip) · [Claude Code](#claude-code) · [Claude Desktop](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Desktop.mcpb) · [Codex ZIP](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Plugin.zip) · [Benchmarks](benchmarks/README.md)
+
+An independent local plugin for the [Quixel Megascans seller on Fab](https://www.fab.com/sellers/Quixel%20Megascans). The Windows x64 package includes a standalone Rust MCP server with 15 tools and a shared agent skill. It works without an open editor for catalog and local file operations. No separate language runtime is required.
 
 ## Try it
 
-In a new Codex conversation, select **Quixel Megascans for Agents**. For example, ask the agent to do the following.
+Once installed, try one of these requests in a new conversation.
 
 > Compare four weathered sandstone cliffs with glTF files. Show the previews, license options and sizes, then choose a low variant for this project and keep its textures together.
 
@@ -28,9 +30,35 @@ For anonymous downloads, the first applicable [Fab EULA](https://www.fab.com/eul
 
 Agreement records stay in the user's `~/.megascans-mcp/agreements` directory. Downloads and JSON receipts stay in project-specific folders under `~/Megascans Library`. Set `MEGASCANS_LIBRARY` to an absolute local directory to change that location. Signed transfer links stay in memory only. The package excludes downloaded scans, user settings and acceptance records.
 
-## Install or rebuild
+## Install on Windows
 
-Extract this package to a permanent directory. From that directory in PowerShell, register the marketplace once and install the plugin.
+Public catalog search needs no account. See [accounts and licenses](#accounts-and-licenses) before downloading. The Unreal tools require a compatible editor for project operations. All four integrations use the same native Rust server. No separate Python or Rust installation is needed. Choose one setup per client to avoid duplicate tools.
+
+### Cursor
+
+1. Download [Quixel-Megascans-Cursor.zip](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Cursor.zip). Extract it and copy the enclosed `quixel-megascans-mcp` folder into `%USERPROFILE%\.cursor\plugins\local`. Create the parent folders if necessary.
+2. Check that `%USERPROFILE%\.cursor\plugins\local\quixel-megascans-mcp\.cursor-plugin\plugin.json` exists. Keep `mcp.json` and the `plugins` folder together at the same level as `.cursor-plugin`.
+3. Reload the Cursor window, enable the local MCP server if prompted and check for **15 tools**. Local imports must be allowed by your organization. See [Cursor's local plugin instructions](https://cursor.com/docs/plugins).
+
+### Claude Code
+
+Run this command in PowerShell with a current Claude Code CLI.
+
+```powershell
+claude plugin install quixel-megascans --marketplace VibelessCode/quixel-megascans-mcp
+```
+
+Alternatively, in Claude Code use `/plugin install quixel-megascans --marketplace VibelessCode/quixel-megascans-mcp`. Restart the session. Check `/mcp` for the connected server and use `/quixel-megascans:megascans` to invoke the skill. The [marketplace](.claude-plugin/marketplace.json) is hosted in this repository. See [Claude Code's plugin documentation](https://code.claude.com/docs/en/plugin-marketplaces).
+
+### Claude Desktop
+
+Download [Quixel-Megascans-Desktop.mcpb](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Desktop.mcpb) and keep it packaged. In [Claude Desktop settings](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop), open **Desktop app → Extensions → Manage → Advanced settings → Install Extension** and select the file. Older versions list **Extensions** directly in Settings. This unsigned local extension provides the 15 MCP tools. The skill commands belong to Claude Code. Your organization may restrict local extensions.
+
+To check the installation, ask “Find three sandstone cliffs on Quixel Megascans with glTF files.” The [release assets](https://github.com/VibelessCode/quixel-megascans-mcp/releases/tag/v2.1.0) include SHA-256 digests for each download. To rebuild the Desktop bundle from the current repository, run `./desktop/pack.ps1` in PowerShell. The file goes into `desktop/dist/`.
+
+### Codex
+
+Extract the [Codex ZIP](https://github.com/VibelessCode/quixel-megascans-mcp/releases/download/v2.1.0/Quixel-Megascans-Plugin.zip) to a permanent directory. From that directory in PowerShell, register the marketplace once and install the plugin.
 
 ```powershell
 codex plugin marketplace add .
@@ -40,7 +68,9 @@ codex plugin list --marketplace megascans-local
 
 Start a fresh conversation after installation. Other MCP clients can launch the absolute path to `plugins/quixel-megascans/bin/quixel-megascans-mcp.exe` over stdio with no arguments.
 
-For an optional rebuild use a current stable Rust MSVC toolchain and the Visual C++ build tools. The supplied binary used Rust 1.100.1. The source and locked dependencies are under `native`.
+### Optional rebuild
+
+Use a current stable Rust MSVC toolchain and the Visual C++ build tools. The supplied binary used Rust 1.100.1. The source and locked dependencies are under `native`.
 
 ```powershell
 cargo test --release --locked --manifest-path native/Cargo.toml
@@ -48,6 +78,10 @@ cargo test --release --locked --manifest-path native/Cargo.toml
 ```
 
 ## Performance and verification
+
+![Median live Fab search 314.25 ms and cached repeat in a new process 1.23 ms](benchmarks/first-search.png)
+
+[Per-query timings, Codex calls and earlier Python and Rust builds](benchmarks/README.md) · [Raw first-search data](benchmarks/first-search.json)
 
 Version 2.1.0 lets a new MCP process reuse the same anonymous search for the remaining part of its original 60 seconds. It stores up to 64 short public result pages in `%USERPROFILE%\AppData\Local\QuixelMegascansMCP-search-v1`, up to 8 MiB in total. Keys are hashed. The pages include listing names and IDs, seller, public listing links, ratings, format sizes and pagination. Raw queries, signed-in results, credentials and download links stay out of the disk cache. Expired pages are ignored and cleaned up on a subsequent write. `refresh=true` bypasses both caches.
 
